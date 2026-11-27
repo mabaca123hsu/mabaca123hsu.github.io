@@ -11,6 +11,7 @@
 | 平台 | 链接 |
 | --- | --- |
 | Telegram 群组（主阵地） | https://t.me/+j_bf9FLIfSw4NDVh |
+| 临时聊天群（临时入口） | https://t.me/+Blp_J9MkdBo4ZTYx |
 | X | https://x.com/tsai1224?s=11 |
 | 哔哩哔哩 | https://b23.tv/YUPe5hf |
 
