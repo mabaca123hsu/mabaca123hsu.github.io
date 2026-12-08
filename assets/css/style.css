@@ -989,3 +989,86 @@ details.faq .faq-body p:last-child { margin-bottom: 0; }
 .drama-update-note::before {
   content: "⏱"; flex: 0 0 auto; line-height: 1.5;
 }
+
+/* ---------- 短剧入口（红色） ---------- */
+.btn-drama {
+  color: #fff;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 12px 26px -12px rgba(239, 68, 68, .85);
+  gap: 10px;
+}
+.btn-drama:hover { box-shadow: 0 16px 34px -12px rgba(239, 68, 68, .95); }
+
+/* 按钮里的迷你能量槽：轨道铺满冷→暖渐变，按 pct 裁切 */
+.mini {
+  display: inline-flex; flex-direction: column; gap: 3px;
+  flex: 0 0 auto;
+}
+.mini i {
+  position: relative; display: block;
+  width: 42px; height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .32);
+  overflow: hidden;
+}
+.mini i::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #7dd3fc 0%, #22d3ee 30%, #facc15 65%, #fb7185 100%);
+  clip-path: inset(0 calc(100% - var(--pct) * 1%) 0 0);
+}
+
+.badge-hot {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
+  color: #fff; border-radius: 999px;
+  background: linear-gradient(135deg, #ef4444, #f97316);
+}
+.badge-hot::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%;
+  background: currentColor;
+}
+
+/* 卡片版：红色描边 + 两条迷你能量槽 */
+.pcard.dcard {
+  --tint: color-mix(in srgb, #ef4444 16%, transparent);
+  --tint-fg: #ef4444;
+}
+.pcard.dcard:hover { border-color: color-mix(in srgb, #ef4444 55%, var(--border)); }
+
+.gauge.sm { height: 6px; }
+.gauge.sm + .gauge-row { margin-top: 12px; }
+.dmini-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  margin: 12px 0 5px;
+  font-size: 12.6px; color: var(--text-soft);
+}
+.dmini-row:first-of-type { margin-top: 4px; }
+.dmini-row b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- 短剧宽卡（占满整行） ---------- */
+.pcard.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 34px);
+  cursor: pointer;
+}
+.pcard.wide:hover { transform: translateY(-3px); }
+
+.pcard.wide .wide-head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.pcard.wide .wide-head .pico { margin-bottom: 0; }
+.pcard.wide .wide-head h3 { margin: 0 0 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pcard.wide .wide-head .handle { margin: 0; }
+
+.pcard.wide .wide-gauges { min-width: 0; }
+.pcard.wide .wide-gauges .dmini-row { margin: 0 0 5px; }
+.pcard.wide .wide-gauges .dmini-row + .gauge { margin-bottom: 12px; }
+.pcard.wide .wide-gauges .dmini-row:last-of-type + .gauge { margin-bottom: 0; }
+.pcard.wide .go { margin-top: 0; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .pcard.wide { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 18px; }
+  .pcard.wide .go { margin-top: 2px; }
+}

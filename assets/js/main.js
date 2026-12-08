@@ -157,4 +157,16 @@
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
   });
+
+  /* ---------- 整卡可点（短剧宽卡等） ---------- */
+  document.querySelectorAll('[data-href]').forEach(function (el) {
+    function go() { location.href = el.getAttribute('data-href'); }
+    el.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      go();
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  });
 })();
