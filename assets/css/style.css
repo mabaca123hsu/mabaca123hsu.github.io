@@ -890,3 +890,102 @@ details.faq .faq-body p:last-child { margin-bottom: 0; }
   content: ""; width: 5px; height: 5px; border-radius: 50%;
   background: currentColor;
 }
+
+/* ---------- 短剧更新进程 ---------- */
+.dramas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.drama {
+  position: relative;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform .18s ease, box-shadow .22s ease, border-color .18s ease;
+}
+.drama:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--border-strong); }
+
+.drama-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 8px;
+}
+.drama-head h3 {
+  margin: 0; font-size: 1.08rem; font-weight: 780; letter-spacing: -.01em;
+}
+.tag {
+  display: inline-flex; align-items: center;
+  padding: 2px 9px;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em;
+  color: var(--text-soft); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 999px;
+}
+.tag.hot {
+  color: #fff; border-color: transparent;
+  background: linear-gradient(135deg, #ef4444, #f97316);
+}
+.drama .synopsis {
+  margin: 0 0 14px;
+  font-size: 14px; line-height: 1.68; color: var(--muted);
+}
+
+.eps { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.ep {
+  padding: 3px 9px;
+  font-size: 12.4px; font-weight: 650;
+  border-radius: 7px;
+  border: 1px solid transparent;
+}
+.ep.done { color: #fff; background: #dc2626; }
+.ep.pending {
+  color: var(--muted); background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+}
+
+.gauge-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin-bottom: 8px;
+  font-size: 13.2px; color: var(--text-soft);
+}
+.gauge-row b { color: var(--text); font-size: 14px; font-weight: 750; font-variant-numeric: tabular-nums; }
+
+/* 能量槽：整条轨道铺满「冷 → 暖」渐变，用 clip-path 只露出左侧 pct 部分 */
+.gauge {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.gauge::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg,
+    #38bdf8 0%, #22d3ee 22%, #4ade80 44%,
+    #facc15 66%, #fb923c 84%, #f43f5e 100%);
+  clip-path: inset(0 calc(100% - var(--pct) * 1%) 0 0);
+  transition: clip-path .45s cubic-bezier(.22, 1, .36, 1);
+}
+.gauge[data-level="mid"]::after { filter: drop-shadow(0 0 5px rgba(250, 204, 21, .45)); }
+.gauge[data-level="high"]::after { filter: drop-shadow(0 0 7px rgba(251, 146, 60, .6)); }
+.gauge[data-level="full"]::after { filter: drop-shadow(0 0 9px rgba(244, 63, 94, .7)); }
+
+.gauge-note {
+  margin: 10px 0 0;
+  font-size: 12.4px; color: var(--muted);
+}
+.gauge-note strong { color: var(--text-soft); font-weight: 650; }
+
+.drama-update-note {
+  display: flex; align-items: flex-start; gap: 9px;
+  margin-top: 18px; padding: 12px 15px;
+  font-size: 13.2px; line-height: 1.6; color: var(--text-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.drama-update-note::before {
+  content: "⏱"; flex: 0 0 auto; line-height: 1.5;
+}
